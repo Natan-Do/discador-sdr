@@ -1,0 +1,4 @@
+node_modules/
+dist/
+videos/**/*.wav
+videos/**/sem-voz.mp4

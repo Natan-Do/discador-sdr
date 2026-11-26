@@ -1,0 +1,21 @@
+[Unit]
+Description=Discador SDR (ligar)
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+WorkingDirectory=/srv/ligar/atual
+EnvironmentFile=/etc/ligar/app.env
+ExecStart=/usr/bin/node dist/server/index.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+
+[Install]
+WantedBy=multi-user.target
